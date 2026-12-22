@@ -28,7 +28,7 @@ android {
       storeFile = file("${rootDir}/ci-test.keystore")
       storePassword = "suii-test-store"
       keyAlias = "suii-test"
-      keyPassword = "suii-test-key"
+      keyPassword = "suii-test-store"
     }
   }
 
