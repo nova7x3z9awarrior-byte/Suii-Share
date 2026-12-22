@@ -56,8 +56,10 @@ jobs:
         run: |
           APK="app/build/outputs/apk/release/app-release-unsigned.apk"
           test -s "$APK"
-          if jarsigner -verify "$APK" >/dev/null 2>&1; then
-            echo "Expected an unsigned APK, but signature verification succeeded."
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          if "$APKSIGNER" verify "$APK" >/dev/null 2>&1; then
+            echo "Expected an unsigned APK, but apksigner verified a signature."
             exit 1
           fi
           echo "Unsigned release APK verified: $APK"
