@@ -1,0 +1,6 @@
+{
+  "name": "SUii Share",
+  "description": "Fast, offline peer-to-peer file sharing over Wi-Fi Direct and Local-Only Hotspot with QR pairing and encrypted streaming.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

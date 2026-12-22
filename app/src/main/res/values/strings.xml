@@ -1,0 +1,83 @@
+<resources>
+    <string name="app_name">SUii Share</string>
+    <string name="cd_app_logo">SUii Share logo</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_search">Search files</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_send_action">Send files offline</string>
+    <string name="cd_receive_action">Receive files offline</string>
+    <string name="cd_files_action">Browse local files</string>
+    <string name="cd_qr_code">Offline pairing QR code</string>
+    <string name="cd_toggle_flash">Toggle flashlight</string>
+    <string name="cd_avatar">User profile avatar</string>
+    <string name="cd_edit_name">Edit profile name</string>
+    <string name="cd_selection_toggle">Toggle file selection</string>
+    <string name="cd_open_file">Open file</string>
+    <string name="cd_refresh_discovery">Refresh nearby devices</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_me">Me</string>
+
+    <string name="home_tagline">Direct offline transfer. Zero internet needed.</string>
+    <string name="home_send_title">Send</string>
+    <string name="home_send_subtitle">Share videos, photos, apps &amp; files</string>
+    <string name="home_receive_title">Receive</string>
+    <string name="home_receive_subtitle">Open hotspot or Wi-Fi Direct</string>
+    <string name="home_files_title">Files</string>
+    <string name="home_files_subtitle">Browse storage, recent &amp; cleanup</string>
+    <string name="home_recent_title">Recent Transfers</string>
+    <string name="home_recent_empty">Transfers happen directly phone-to-phone with encrypted Wi-Fi links.</string>
+
+    <string name="tab_videos">Videos</string>
+    <string name="tab_files">Files</string>
+    <string name="tab_apps">Apps</string>
+    <string name="tab_photos">Photos</string>
+    <string name="tab_music">Music</string>
+
+    <string name="subtab_all">All</string>
+    <string name="subtab_folders">Folders</string>
+    <string name="subtab_received">Received</string>
+    <string name="subtab_installed">Installed</string>
+    <string name="subtab_not_installed">Not Installed</string>
+
+    <string name="action_send">Send</string>
+    <string name="action_next">Next</string>
+    <string name="action_open">Open</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_accept">Accept</string>
+    <string name="action_reject">Reject</string>
+    <string name="action_done">Done</string>
+    <string name="action_save">Save</string>
+    <string name="action_share_app">Share App</string>
+    <string name="action_about">About</string>
+    <string name="action_pick_gallery">Pick Media</string>
+    <string name="action_pick_documents">Browse Docs</string>
+
+    <string name="receive_prep_title">Preparations</string>
+    <string name="receive_prep_subtitle">Grant nearby wireless access so SUii Share can create a direct offline link with no router or mobile data.</string>
+    <string name="perm_nearby_title">Nearby Wi-Fi Devices</string>
+    <string name="perm_nearby_desc">Used for Wi-Fi Direct peer discovery and local hotspot pairing.</string>
+    <string name="perm_location_title">Location (Android 8–12)</string>
+    <string name="perm_location_desc">Required by Android to scan nearby Wi-Fi Direct peers and create a local-only hotspot.</string>
+    <string name="perm_notifications_title">Transfer Notifications</string>
+    <string name="perm_notifications_desc">Shows live progress and lets you pause or cancel transfers reliably in the background.</string>
+
+    <string name="me_title">Me</string>
+    <string name="me_change_avatar">Change avatar</string>
+    <string name="me_edit_name">Edit name</string>
+    <string name="me_keep_alive_title">Keep running in background</string>
+    <string name="me_keep_alive_subtitle">Stay ready offline until stopped</string>
+    <string name="me_offline_badge">100% Offline • No Account</string>
+    <string name="about_description">SUii Share transfers files directly between nearby Android phones using Wi-Fi Direct and Local-Only Hotspot fallback. No internet, router, mobile data, or cloud server is ever used. Every session is encrypted with TLS and verified with SHA-256 checksums.</string>
+    <string name="share_app_text">Try SUii Share — fast, encrypted offline phone-to-phone file sharing with zero internet required.</string>
+
+    <string name="notif_channel_id">suii_transfer_channel</string>
+    <string name="notif_channel_name">Offline File Transfers</string>
+    <string name="notif_channel_desc">Shows progress for active Wi-Fi Direct and hotspot file transfers.</string>
+    <string name="notif_standby_title">SUii Share running offline</string>
+    <string name="notif_standby_detail">Ready for instant transfer. Tap Stop to close.</string>
+    <string name="notif_action_stop">Stop</string>
+</resources>

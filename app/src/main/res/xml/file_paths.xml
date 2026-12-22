@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Least-privilege FileProvider confinement: only SUii Share received folder and shared cache -->
+    <external-files-path name="suii_received_files" path="Download/SUiiShare/" />
+    <external-path name="public_downloads" path="Download/SUiiShare/" />
+    <cache-path name="suii_share_cache" path="shared/" />
+</paths>
