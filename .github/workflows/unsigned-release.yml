@@ -1,4 +1,4 @@
-name: SUii Share — Unsigned Release
+name: SUii Share — Signed Test Release
 
 on:
   push:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build-release:
-    name: Test and build unsigned release APK
+    name: Test and build installable release APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -45,31 +45,39 @@ jobs:
       - name: Verify Gradle wrapper
         run: ./gradlew --version
 
+      - name: Generate temporary Android test-signing key
+        run: |
+          keytool -genkeypair -v \
+            -keystore ci-test.keystore \
+            -storepass suii-test-store \
+            -alias suii-test \
+            -keypass suii-test-key \
+            -keyalg RSA -keysize 2048 -validity 3650 \
+            -dname "CN=SUii Share Temporary Test,O=SUii Share,C=XX"
+
       - name: Run unit tests
         run: ./gradlew --no-daemon testDebugUnitTest
 
-      - name: Build unsigned release APK
+      - name: Build signed release APK
         run: ./gradlew --no-daemon assembleRelease
 
-      - name: Verify unsigned APK output
+      - name: Verify signed APK output
         shell: bash
         run: |
-          APK="app/build/outputs/apk/release/app-release-unsigned.apk"
+          APK="app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
           test -x "$APKSIGNER"
-          if "$APKSIGNER" verify "$APK" >/dev/null 2>&1; then
-            echo "Expected an unsigned APK, but apksigner verified a signature."
-            exit 1
-          fi
-          echo "Unsigned release APK verified: $APK"
+          "$APKSIGNER" verify --verbose "$APK"
+          echo "Installable signed release APK verified: $APK"
           ls -lh "$APK"
+
 
       - name: Upload APK as workflow artifact
         uses: actions/upload-artifact@v6
         with:
-          name: SUii-Share-unsigned-release
-          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          name: SUii-Share-signed-test-release
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
 
