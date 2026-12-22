@@ -22,14 +22,13 @@ android {
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
-  // Release is intentionally unsigned. No personal keystore or signing secrets are required.
-  // Android requires APK signatures for installation; users can sign this artifact separately.
+  // Temporary CI-only test key. Generated during the workflow; no personal signing key is used.
   signingConfigs {
-    create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
+    create("ciTest") {
+      storeFile = file("${rootDir}/ci-test.keystore")
+      storePassword = "suii-test-store"
+      keyAlias = "suii-test"
+      keyPassword = "suii-test-key"
     }
   }
 
@@ -39,10 +38,10 @@ android {
       isMinifyEnabled = true
       isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      // No signingConfig: Gradle produces app-release-unsigned.apk.
+      signingConfig = signingConfigs.getByName("ciTest")
     }
     debug {
-      signingConfig = signingConfigs.getByName("debugConfig")
+      // Android's standard debug signing is handled by the Android Gradle Plugin.
     }
   }
   compileOptions {
